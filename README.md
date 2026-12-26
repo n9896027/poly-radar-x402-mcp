@@ -8,6 +8,35 @@ Real-time Global Polymarket whale trades and official first-party signal feed, s
 
 > Read-only analytics over Global Polymarket public APIs (excludes polymarket.us). No custody, no personal data, no investment advice.
 
+## One-Line Setup for Your AI Agent (Claude Code / Cursor / Codex)
+
+### Claude Code
+
+```bash
+claude mcp add --transport http poly-radar-x402 https://poly-radar-x402.compelyrhglux.workers.dev/mcp
+```
+
+### Cursor MCP JSON
+
+Save this as `.cursor/mcp.json` (Codex and other HTTP MCP clients can use the same URL):
+
+```json
+{
+  "mcpServers": {
+    "poly-radar-x402": {
+      "type": "http",
+      "url": "https://poly-radar-x402.compelyrhglux.workers.dev/mcp"
+    }
+  }
+}
+```
+
+### Copy-paste trial prompt
+
+```
+You have the poly-radar-x402 MCP server. With zero extra setup, call get_polymarket_preview and summarize the current whale moves and breaking signals from the free masked preview. Do not call the paid whale or signal tools unless I ask. This is read-only public-market analytics, not investment advice.
+```
+
 ## Endpoints
 
 | Endpoint | Access | Description |
